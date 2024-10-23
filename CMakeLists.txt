@@ -5,4 +5,6 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_executable(Task2_21_DPSA_University main.cpp
         operations.h
-        operations.cpp)
+        operations.cpp
+        staff.h
+        staff.cpp)

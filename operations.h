@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <sstream>
 #include <vector>
 #include <string>
 
@@ -12,6 +13,6 @@ void displayFileContents(const string &filename);
 void appendToFile(const string &filename, int number);
 int readNumberFromFile(const string &filename, int position);
 int countNumbersInFile(const string &filename);
-void splitFile(const string &sourceFilename, const string &destFilename1, const string &destFilename2);
+void splitFile(const string &filename, const string &outFilename1, const string &outFilename2);
 
 #endif //TASK2_21_DPSA_UNIVERSITY_OPERATIONS_H

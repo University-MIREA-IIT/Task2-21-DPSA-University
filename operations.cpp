@@ -21,7 +21,7 @@ void appendToFile(const string &filename, int number) {
         return;
     }
 
-    outFile << " " << number << " ";
+    outFile << " " << number;
     outFile.close();
 }
 
@@ -32,19 +32,25 @@ int readNumberFromFile(const string &filename, int position) {
         return -1;
     }
 
-    vector<int> numbers;
+    int currentPos = 0;
+    string line;
     int number;
-    while (inFile >> number) {
-        numbers.push_back(number);
+
+    while (getline(inFile, line)) {
+        istringstream iss(line);
+
+        while (iss >> number) {
+            if (currentPos == position) {
+                inFile.close();
+                return number;
+            }
+            currentPos++;
+        }
     }
+
+    cerr << "Incorrect ordinal number: " << position << endl;
     inFile.close();
-
-    if (position < 0 || position >= numbers.size()) {
-        cerr << "Incorrect ordinal number: " << position << endl;
-        return -1;
-    }
-
-    return numbers[position];
+    return -1;
 }
 
 int countNumbersInFile(const string &filename) {
@@ -64,40 +70,38 @@ int countNumbersInFile(const string &filename) {
     return count;
 }
 
-void splitFile(const string &sourceFilename, const string &destFilename1, const string &destFilename2) {
-    ifstream inFile(sourceFilename);
+void splitFile(const string &filename, const string &outFilename1, const string &outFilename2) {
+    ifstream inFile(filename);
     if (!inFile.is_open()) {
-        cerr << "Error open file: " << sourceFilename << endl;
+        cerr << "Error opening file: " << filename << endl;
         return;
     }
 
-    vector<int> numbers;
+    int totalCount = countNumbersInFile(filename);
     int number;
-    while (inFile >> number) {
-        numbers.push_back(number);
-    }
-    inFile.close();
 
-    size_t mid = numbers.size() / 2;
+    size_t mid = totalCount / 2;
 
-    ofstream outFile1(destFilename1);
-    ofstream outFile2(destFilename2);
+    ofstream outFile1(outFilename1);
+    ofstream outFile2(outFilename2);
 
     if (!outFile1.is_open() || !outFile2.is_open()) {
-        cerr << "Error open output files." << endl;
+        cerr << "Error opening output files." << endl;
+        inFile.close();
         return;
     }
 
-    outFile1 << numbers.size() / 2 << " ";
-    for (size_t i = 0; i < mid; i++) {
-        outFile1 << numbers[i] << " ";
+    int currentIndex = 0;
+    while (inFile >> number) {
+        if (currentIndex < mid) {
+            outFile1 << number << " ";
+        } else {
+            outFile2 << number << " ";
+        }
+        currentIndex++;
     }
 
-    outFile2 << (numbers.size() - mid) << " ";
-    for (size_t i = mid; i < numbers.size(); i++) {
-        outFile2 << numbers[i] << " ";
-    }
-
+    inFile.close();
     outFile1.close();
     outFile2.close();
 }

@@ -1,8 +1,9 @@
 #include <iostream>
 
 #include "operations.h"
+#include "staff.h"
 
-int main() {
+void FirstTask() {
     string filename;
     cout << "Enter the file name: ";
     cin >> filename;
@@ -49,9 +50,9 @@ int main() {
             }
             case 5: {
                 string destFilename1, destFilename2;
-                cout << "Enter the name of the first output file: ";
+                cout << "Enter the name of the 1 output file: ";
                 cin >> destFilename1;
-                cout << "Enter the name of the second output file: ";
+                cout << "Enter the name of the 2 output file: ";
                 cin >> destFilename2;
                 splitFile(filename, destFilename1, destFilename2);
                 cout << "The file is divided into " << destFilename1 << " and " << destFilename2 << endl;
@@ -64,6 +65,35 @@ int main() {
                 cout << "Wrong choice. Try again." << endl;
         }
     } while (choice != 0);
+}
+
+void SecondTask() {
+    string binaryFile = "employees.dat";
+    string textFile = "employees.txt";
+
+    if (fileExists(textFile)) {
+        textToBinary(textFile, binaryFile);
+    } else {
+        cerr << "The text file with the employees was not found." << endl;
+    }
+
+    cout << "Records before changes:" << endl;
+    displayAllRecords(binaryFile);
+
+//    doubleSalaryByPosition(binaryFile, "Engineer");
+//
+//    cout << endl << "Entries after salary increase:" << endl;
+//    displayAllRecords(binaryFile);
+
+    deleteByPersonnelNumber(binaryFile, 12345);
+
+    cout << endl << "Records after deleting an employee:" << endl;
+    displayAllRecords(binaryFile);
+}
+
+int main() {
+    // FirstTask();
+    SecondTask();
 
     return 0;
 }
